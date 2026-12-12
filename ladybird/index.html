@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladybird Web</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="chrome">
+    <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="name">Ladybird</span>
+        <span class="edition">Web</span>
+    </div>
+
+    <nav class="navigation" aria-label="Navigation">
+        <button id="back" type="button" title="Back" aria-label="Back" disabled>&#x2039;</button>
+        <button id="forward" type="button" title="Forward" aria-label="Forward" disabled>&#x203a;</button>
+        <button id="reload" type="button" title="Reload" aria-label="Reload">&#x21BB;</button>
+    </nav>
+
+    <form class="address" id="address-form" role="search">
+        <input id="address" type="text" spellcheck="false" autocomplete="off"
+               aria-label="The address of the document, or the HTML of it" placeholder="An address, or HTML">
+        <button type="submit">Go</button>
+    </form>
+</header>
+
+<main>
+    <section class="viewport" id="viewport" aria-label="The document">
+        <canvas id="canvas" tabindex="0"></canvas>
+        <div id="spacer" aria-hidden="true"></div>
+        <iframe id="external" title="A document that this page may not read" hidden></iframe>
+        <p id="page-message" class="page-message"></p>
+    </section>
+
+    <aside class="inspector" aria-label="The tree the parser built">
+        <div class="inspector-header">
+            <h2>Parser</h2>
+            <dl class="facts">
+                <div><dt>Quirks mode</dt><dd id="quirks">—</dd></div>
+                <div><dt>Nodes</dt><dd id="node-count">—</dd></div>
+                <div><dt>Parse time</dt><dd id="parse-time">—</dd></div>
+            </dl>
+        </div>
+
+        <div id="errors" class="errors" hidden>
+            <h3>Parse errors</h3>
+            <ul id="error-list"></ul>
+        </div>
+
+        <div id="tree" class="tree"></div>
+
+        <div class="source">
+            <details>
+                <summary>Source</summary>
+                <pre id="source"></pre>
+            </details>
+        </div>
+    </aside>
+</main>
+
+<footer>
+    <p id="status">Loading the module…</p>
+    <p class="note">This page runs Ladybird's own HTML parser, compiled to WebAssembly, and lays the
+       document out and paints it with its own CSS engine and renderer. It does not run the scripts of a
+       document: the JavaScript runtime of the browser needs 64-bit registers and instructions, which a
+       WebAssembly module in a browser does not have. See
+       <a href="https://github.com/aliasfoxkde/ladybird/blob/master/Documentation/WebAssemblyBuild.md">Documentation/WebAssemblyBuild.md</a>.</p>
+</footer>
+
+<script src="ladybird-wasm.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
